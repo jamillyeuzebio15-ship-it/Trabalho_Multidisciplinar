@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183d31">
+    <meta name="description" content="Portal WebGIS da propriedade Sítio Dois Irmãos, em Inconfidentes, Minas Gerais.">
+    <title>WebGIS | Café Dois Irmãos</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link rel="preconnect" href="https://server.arcgisonline.com">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="portal">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Café Dois Irmãos — início">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 14h17v11a8.5 8.5 0 0 1-17 0V14Z"/><path d="M28 17h2a4 4 0 0 1 0 8h-2M14 9c-2 2 2 3 0 5m7-6c-2 2 2 3 0 5m7-5c-2 2 2 3 0 5"/></svg></span>
+          <span class="brand-copy"><strong>Sítio Dois Irmãos</strong><small>PORTAL GEOGRÁFICO</small></span>
+        </a>
+        <div class="topbar-title"><span class="eyebrow">GESTÃO DA PROPRIEDADE</span><h1>Mapa de cultivares</h1></div>
+        <div class="topbar-actions">
+          <span class="data-status" id="data-status"><i class="status-dot"></i><span>Carregando dados</span></span>
+          <button class="button button-quiet" id="fit-visible" type="button" title="Enquadrar as camadas visíveis"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 10h6"/></svg><span>Enquadrar</span></button>
+          <button class="button button-quiet print-button" id="print-map" type="button" title="Imprimir ou salvar o mapa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V3h10v4M5 14H3V8h14v6h-2M5 11h10v6H5z"/></svg><span>Imprimir</span></button>
+        </div>
+      </header>
+
+      <main class="workspace" id="inicio">
+        <aside class="sidebar" id="sidebar" aria-label="Painel de camadas">
+          <div class="sidebar-heading">
+            <div><span class="eyebrow">CONTROLE DO MAPA</span><h2>Camadas</h2></div>
+            <button class="icon-button mobile-close" id="close-sidebar" type="button" aria-label="Fechar painel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+          </div>
+
+          <section class="panel-section basemap-section" aria-labelledby="basemap-heading">
+            <div class="section-heading"><h3 id="basemap-heading">Mapa de fundo</h3><span class="section-kicker">ESCOLHA 1</span></div>
+            <div class="basemap-options" role="radiogroup" aria-label="Mapa de fundo">
+              <label class="basemap-option is-selected" data-basemap-card="ruas">
+                <input type="radio" name="basemap" value="ruas" checked>
+                <span class="basemap-preview preview-streets" aria-hidden="true"><i></i><i></i><i></i><b>+</b></span>
+                <span class="basemap-label"><strong>Ruas</strong><small>OpenStreetMap</small></span><span class="radio-mark" aria-hidden="true"></span>
+              </label>
+              <label class="basemap-option" data-basemap-card="satelite">
+                <input type="radio" name="basemap" value="satelite">
+                <span class="basemap-preview preview-satellite" aria-hidden="true"><i></i><i></i><i></i><b>⌁</b></span>
+                <span class="basemap-label"><strong>Satélite</strong><small>Imagem mundial</small></span><span class="radio-mark" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel-section layers-section" aria-labelledby="layers-heading">
+            <div class="section-heading layers-title-row"><h3 id="layers-heading">Conteúdo do mapa</h3><span class="layer-count" id="visible-layer-count">0 ativas</span></div>
+            <label class="layer-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="layer-search" type="search" placeholder="Buscar camada" autocomplete="off"><kbd>/</kbd></label>
+            <div class="layer-groups" id="layer-groups">
+              <section class="layer-group" data-group="area">
+                <div class="group-heading"><span class="group-icon group-icon-area" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m3 5 5-2 4 2 5-2v12l-5 2-4-2-5 2V5Z"/><path d="M8 3v12m4-10v12"/></svg></span><div class="group-title"><strong>Área e contexto</strong><small>Propriedade e localização</small></div><input class="group-toggle" type="checkbox" aria-label="Ativar todas as camadas de área e contexto" data-group-toggle="area"></div>
+                <div class="layer-list" data-layer-list="area"></div>
+              </section>
+              <section class="layer-group" data-group="talhoes">
+                <div class="group-heading"><span class="group-icon group-icon-plots" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m3 5 5-2 4 2 5-2v12l-5 2-4-2-5 2V5Z"/><path d="M8 3v12m4-10v12"/></svg></span><div class="group-title"><strong>Talhões</strong><small>Polígonos individuais</small></div><input class="group-toggle" type="checkbox" aria-label="Ativar todos os talhões" data-group-toggle="talhoes"></div>
+                <div class="layer-list" data-layer-list="talhoes"></div>
+              </section>
+              <section class="layer-group" data-group="cultivares">
+                <div class="group-heading"><span class="group-icon group-icon-cultivars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 17V9m0 3c-4 0-6-2-6-5 4 0 6 2 6 5Zm0-3c0-4 2-6 6-6 0 4-2 6-6 6Z"/></svg></span><div class="group-title"><strong>Cultivares</strong><small>Pontos de plantas por variedade</small></div><input class="group-toggle" type="checkbox" aria-label="Ativar todas as cultivares" data-group-toggle="cultivares"></div>
+                <div class="layer-list" data-layer-list="cultivares"></div>
+              </section>
+            </div>
+            <div class="layers-note"><span class="note-icon" aria-hidden="true">i</span><p>Ative uma cultivar para localizar seus pontos. Clique em qualquer elemento do mapa para consultar os atributos.</p></div>
+          </section>
+          <div class="sidebar-footer"><span class="footer-leaf" aria-hidden="true">✳</span><span>Inconfidentes · Minas Gerais</span><span class="footer-coords">SIRGAS 2000</span></div>
+        </aside>
+
+        <section class="map-shell" aria-label="Mapa interativo">
+          <div id="map" role="application" aria-label="Mapa da propriedade e das cultivares de café"></div>
+          <div class="map-top-left"><span class="map-context-dot"></span><div><strong>Sítio Café Dois Irmãos</strong><small id="map-subtitle">Inconfidentes, MG</small></div></div>
+          <button class="mobile-layer-toggle" id="open-sidebar" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Camadas</button>
+          <div class="map-coordinate" id="map-coordinate"><span>COORDENADAS</span><strong>—</strong></div>
+          <div class="map-legend" id="map-legend"><span class="legend-title">CAMADAS ATIVAS</span><div class="legend-items" id="legend-items"><span class="legend-empty">Ative uma camada para começar</span></div></div>
+          <section class="feature-card" id="feature-card" aria-live="polite" hidden>
+            <div class="feature-card-header"><div><span class="eyebrow" id="feature-layer-name">ELEMENTO</span><h3 id="feature-title">Detalhes</h3></div><button class="icon-button" id="close-feature" type="button" aria-label="Fechar detalhes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+            <div class="feature-properties" id="feature-properties"></div>
+            <button class="feature-zoom" id="feature-zoom" type="button">Centralizar elemento <span aria-hidden="true">↗</span></button>
+          </section>
+          <div class="map-loading" id="map-loading"><span class="loader"></span><div><strong>Preparando o mapa</strong><small>Carregando limites e pontos de cultivo…</small></div></div>
+          <div class="map-attribution-note">Dados da propriedade fornecidos pelo responsável · Projeção exibida: WGS 84</div>
+        </section>
+      </main>
+      <footer class="app-footer"><span id="footer-summary">Aguardando camadas</span><span>Portal WebGIS · Café Dois Irmãos</span></footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/proj4@2.22.0/dist/proj4.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "ponto_rep",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::5880" } },
+"features": [
+{ "type": "Feature", "properties": { "id": null }, "geometry": { "type": "Point", "coordinates": [ 5793863.828869668766856, 7510319.894777400419116 ] } }
+]
+}

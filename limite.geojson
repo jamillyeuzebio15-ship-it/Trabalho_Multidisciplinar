@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "limite",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::5880" } },
+"features": [
+{ "type": "Feature", "properties": { "id": "0E70D25065428E938D79", "Name": "Trabalho de Fotogrametria", "descriptio": "Sítio Café Dois Irmãos", "timestamp": null, "begin": null, "end": null, "altitudeMo": null, "tessellate": -1, "extrude": 0, "visibility": -1, "drawOrder": null, "icon": null, "1F61F2CCE8": null, "area": 2.397 }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 5793823.182531169615686, 7510431.974814113229513, 0.0 ], [ 5793910.959551516920328, 7510443.459261171519756, 0.0 ], [ 5793908.975540762767196, 7510183.195424277335405, 0.0 ], [ 5793802.77448121830821, 7510194.148661464452744, 0.0 ], [ 5793823.182531169615686, 7510431.974814113229513, 0.0 ] ] ] ] } }
+]
+}
